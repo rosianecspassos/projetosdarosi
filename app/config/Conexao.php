@@ -15,9 +15,9 @@ class Conexao
     {
         if (self::$instancia === null) {
             $host = getenv('DB_HOST') ?: 'mysql';
-            $db = getenv('DB_DATABASE') ?: 'dados_curriculo';
-            $user = getenv('DB_USER') ?: 'user';
-            $pass = getenv('DB_PASS') ?: 'lolis1992';
+            $db = getenv('DB_DATABASE') ?: '';
+            $user = getenv('DB_USER') ?: '';
+            $pass = getenv('DB_PASS') ?: '';
 
             $dsn = "mysql:host={$host};dbname={$db};charset=utf8mb4";
 
