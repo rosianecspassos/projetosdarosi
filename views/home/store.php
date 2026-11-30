@@ -1,0 +1,197 @@
+<?php
+$nome = $nome ?? '';
+$titulo = $titulo ?? '';
+$resumo = $resumo ?? '';
+$fotoPerfil = $fotoPerfil ?? 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=80';
+$email = $email ?? '';
+$telefone = $telefone ?? '';
+?>
+<!-- ESTRUTURA DO CURRÍCULO -->
+<div class="cv-container">
+
+  <!-- COLUNA DA ESQUERDA -->
+  <aside class="sidebar">
+    <!-- Foto e Nome -->
+    <div class="profile-section">
+      <img src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>"
+        alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Foto de perfil', ENT_QUOTES, 'UTF-8') ?>" class="avatar">
+      <h1 class="profile-name"><?= htmlspecialchars($nome, ENT_QUOTES, 'UTF-8') ?></h1>
+      <p class="profile-title"><?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?></p>
+      <a href="index.php?resource=projetos"class="btn-projetos">Portfólio</a>
+    </div>
+
+
+
+   <section class="sidebar-block">
+
+    <div class="social-links">
+        <?php if (!empty($redesSociais)): ?>
+            <?php foreach ($redesSociais as $rede): ?>
+                <a
+                    href="<?= htmlspecialchars($rede->getUrl(), ENT_QUOTES, 'UTF-8') ?>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="<?= htmlspecialchars($rede->getNome(), ENT_QUOTES, 'UTF-8') ?>"
+                    class="social-btn"
+                >
+                    <i class="<?= htmlspecialchars($rede->getIcone(), ENT_QUOTES, 'UTF-8') ?>"></i>
+                </a>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <?php endif; ?>
+    </div>
+</section>
+
+
+ <!-- Contato -->
+<section class="sidebar-block">
+    <h2 class="sidebar-title">CONTATO</h2>
+
+    <?php if (!empty($perfil)): ?>
+        <ul class="contact-list">
+            <?php if ($perfil->getEmailContato() !== ''): ?>
+                <li>
+                       <p><i class="fa-solid fa-envelope"></i><?= htmlspecialchars($perfil->getEmailContato(), ENT_QUOTES, 'UTF-8') ?></p>    
+                </li>
+            <?php endif; ?>
+
+            <?php if ($perfil->getTelefone() !== ''): ?>
+                <li>
+
+                       <p><i class="fa-solid fa-phone"></i><?=htmlspecialchars($perfil->getTelefone(), ENT_QUOTES, 'UTF-8')  ?></p>
+                </li>
+            <?php endif; ?>
+        </ul>
+    <?php endif; ?>
+</section>
+    <hr class="divider">
+
+    <!-- Formação Acadêmica -->
+    <div>
+      <h2 class="sidebar-block-title">Formação</h2>
+      <div class="item-block">
+        <p class="date">2013 - 2018</p>
+        <p class="title">Bachelor Degree in Computer Science</p>
+        <p class="subtitle">Institution Name</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Idiomas -->
+    <div>
+      <h2 class="sidebar-block-title">Idiomas</h2>
+      <div class="languages-container">
+        <div class="lang-item">
+          <span>English</span>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+        <div class="lang-item">
+          <span>Spanish</span>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 70%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- COLUNA DA DIREITA -->
+  <main class="main-content">
+
+    <!-- Resumo -->
+    <section class="content-block" id="summary">
+      <h2 class="section-title">Resumo</h2>
+      <p class="summary-text">
+        <?= nl2br(htmlspecialchars($resumo, ENT_QUOTES, 'UTF-8')) ?>
+      </p>
+    </section>
+
+    <!-- Experiência -->
+    <section class="content-block" id="experience">
+      <h2 class="section-title">Experiência</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-date">
+            2020 - Present
+            <span>Company</span>
+          </div>
+          <div class="timeline-details">
+            <h3 class="role">UX/UI Designer</h3>
+            <p class="desc">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed dolores aperiam tenetur
+              perferendis inventore ipsum temporibus iure quis enim officia.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">
+            2018 - 2020
+            <span>Company</span>
+          </div>
+          <div class="timeline-details">
+            <h3 class="role">Junior UI Designer</h3>
+            <p class="desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa atque quos corporis placeat
+              repellat provident.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Habilidades Profissionais -->
+    <section class="content-block" id="skills">
+      <h2 class="section-title">Competências</h2>
+      <div class="skills-list">
+
+        <div class="skill-item">
+          <span class="skill-name">HTML</span>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 95%;"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <span class="skill-name">CSS</span>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <span class="skill-name">JavaScript</span>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 85%;"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Hobbies -->
+    <section class="content-block" style="margin-bottom: 0;">
+      <h2 class="section-title">Hobbies</h2>
+      <div class="hobbies-grid">
+        <div class="hobby-item">
+          <i class="fa-solid fa-utensils"></i>
+          <span>Cooking</span>
+        </div>
+        <div class="hobby-item">
+          <i class="fa-solid fa-plane"></i>
+          <span>Flying</span>
+        </div>
+        <div class="hobby-item">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Reading</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</div>

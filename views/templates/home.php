@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Profissional | Rosiane</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="public/css/style.css">
+</head>
+
+<body>
+
+    <?php
+    $viewsDir = dirname(__DIR__);
+
+    if (file_exists($viewsDir . '/layouts/header.php')) {
+        include $viewsDir . '/layouts/header.php';
+    }
+
+    if (file_exists($viewsDir . '/home/store.php')) {
+        include $viewsDir . '/home/store.php';
+    }
+
+    if (file_exists($viewsDir . '/layouts/footer.php')) {
+        include $viewsDir . '/layouts/footer.php';
+    }
+    ?>
+
+</body>
+
+</html>
