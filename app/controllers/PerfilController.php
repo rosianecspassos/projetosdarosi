@@ -59,7 +59,7 @@ class PerfilController
             nome: $nome,
             titulo: $titulo,
             resumo: $resumo,
-            fotoPerfil: $foto !== '' ? $foto : 'default.jpg',
+          fotoPerfil: $foto !== '' ? $foto : '/htdocs/site_pessoal/public/img/rosiane.jpeg',
             email: $email,
             telefone: $telefone,
             id: $id
