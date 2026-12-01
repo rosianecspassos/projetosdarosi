@@ -2,7 +2,7 @@
 $nome = $nome ?? '';
 $titulo = $titulo ?? '';
 $resumo = $resumo ?? '';
-$fotoPerfil = $fotoPerfil ?? 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=80';
+$fotoPerfil = trim($fotoPerfil ?? '');
 $email = $email ?? '';
 $telefone = $telefone ?? '';
 ?>
@@ -13,60 +13,68 @@ $telefone = $telefone ?? '';
   <aside class="sidebar">
     <!-- Foto e Nome -->
     <div class="profile-section">
-      <img src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>"
-        alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Foto de perfil', ENT_QUOTES, 'UTF-8') ?>" class="avatar">
+      <?php if ($fotoPerfil !== ''): ?>
+        <img
+          src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>"
+          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Foto de perfil', ENT_QUOTES, 'UTF-8') ?>"
+          class="avatar"
+        >
+      <?php else: ?>
+        <img
+        src="/htdocs/site_pessoal/public/img/rosiane.jpeg"
+          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Rosiane Passos', ENT_QUOTES, 'UTF-8') ?>"
+          class="avatar"
+        >
+      <?php endif; ?>
       <h1 class="profile-name"><?= htmlspecialchars($nome, ENT_QUOTES, 'UTF-8') ?></h1>
       <p class="profile-title"><?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?></p>
-      <a href="index.php?resource=projetos"class="btn-projetos">Portfólio</a>
+      <a href="index.php?resource=projetos" class="btn-projetos">Portfólio</a>
     </div>
 
-
-
-   <section class="sidebar-block">
-
-    <div class="social-links">
+    <!-- Redes Sociais -->
+    <section class="sidebar-block">
+      <div class="social-links">
         <?php if (!empty($redesSociais)): ?>
-            <?php foreach ($redesSociais as $rede): ?>
-                <a
-                    href="<?= htmlspecialchars($rede->getUrl(), ENT_QUOTES, 'UTF-8') ?>"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="<?= htmlspecialchars($rede->getNome(), ENT_QUOTES, 'UTF-8') ?>"
-                    class="social-btn"
-                >
-                    <i class="<?= htmlspecialchars($rede->getIcone(), ENT_QUOTES, 'UTF-8') ?>"></i>
-                </a>
-            <?php endforeach; ?>
+          <?php foreach ($redesSociais as $rede): ?>
+            <a
+              href="<?= htmlspecialchars($rede->getUrl(), ENT_QUOTES, 'UTF-8') ?>"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="<?= htmlspecialchars($rede->getNome(), ENT_QUOTES, 'UTF-8') ?>"
+              class="social-btn"
+            >
+              <i class="<?= htmlspecialchars($rede->getIcone(), ENT_QUOTES, 'UTF-8') ?>"></i>
+            </a>
+          <?php endforeach; ?>
         <?php else: ?>
-            <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <?php endif; ?>
-    </div>
-</section>
+      </div>
+    </section>
 
+    <!-- Contato -->
+    <section class="sidebar-block">
+      <h2 class="sidebar-title">CONTATO</h2>
 
- <!-- Contato -->
-<section class="sidebar-block">
-    <h2 class="sidebar-title">CONTATO</h2>
-
-    <?php if (!empty($perfil)): ?>
+      <?php if (!empty($perfil)): ?>
         <ul class="contact-list">
-            <?php if ($perfil->getEmailContato() !== ''): ?>
-                <li>
-                       <p><i class="fa-solid fa-envelope"></i><?= htmlspecialchars($perfil->getEmailContato(), ENT_QUOTES, 'UTF-8') ?></p>    
-                </li>
-            <?php endif; ?>
+          <?php if ($perfil->getEmailContato() !== ''): ?>
+            <li>
+              <p><i class="fa-solid fa-envelope"></i><?= htmlspecialchars($perfil->getEmailContato(), ENT_QUOTES, 'UTF-8') ?></p>
+            </li>
+          <?php endif; ?>
 
-            <?php if ($perfil->getTelefone() !== ''): ?>
-                <li>
-
-                       <p><i class="fa-solid fa-phone"></i><?=htmlspecialchars($perfil->getTelefone(), ENT_QUOTES, 'UTF-8')  ?></p>
-                </li>
-            <?php endif; ?>
+          <?php if ($perfil->getTelefone() !== ''): ?>
+            <li>
+              <p><i class="fa-solid fa-phone"></i><?= htmlspecialchars($perfil->getTelefone(), ENT_QUOTES, 'UTF-8') ?></p>
+            </li>
+          <?php endif; ?>
         </ul>
-    <?php endif; ?>
-</section>
+      <?php endif; ?>
+    </section>
+
     <hr class="divider">
 
     <!-- Formação Acadêmica -->
@@ -85,18 +93,39 @@ $telefone = $telefone ?? '';
     <div>
       <h2 class="sidebar-block-title">Idiomas</h2>
       <div class="languages-container">
-        <div class="lang-item">
-          <span>English</span>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: 100%;"></div>
+        <!--
+         * A lógica de exibição "if (!empty($idiomas))" verifica se há idiomas vindos
+           do banco de dados.
+         * Se houver, o PHP percorre os registros reais e monta o HTML dinamicamente.
+         * Se estiver vazio, o "else" exibe um fallback (HTML fixo de exemplo) para a
+           seção não ficar em branco durante o desenvolvimento.
+         * Esses valores do "else" vêm direto do código HTML estático, assim o PHP gera o
+           HTML na hora a cada carregamento da página e o descarta ao terminar a resposta.
+        -->
+        <?php if (!empty($idiomas)): ?>
+          <?php foreach ($idiomas as $item): ?>
+            <?php $nivel = max(0, min(100, (int) $item->getNivel())); ?>
+            <div class="lang-item">
+              <span><?= htmlspecialchars($item->getIdioma(), ENT_QUOTES, 'UTF-8') ?></span>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: <?= $nivel ?>%;"></div>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        <?php else: ?>
+          <div class="lang-item">
+            <span>English</span>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 100%;"></div>
+            </div>
           </div>
-        </div>
-        <div class="lang-item">
-          <span>Spanish</span>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: 70%;"></div>
+          <div class="lang-item">
+            <span>Spanish</span>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 70%;"></div>
+            </div>
           </div>
-        </div>
+        <?php endif; ?>
       </div>
     </div>
   </aside>
