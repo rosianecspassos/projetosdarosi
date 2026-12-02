@@ -27,6 +27,11 @@ class ExperienciasController
         $periodo = trim($_POST['periodo'] ?? '');
         $descricao_cargo = trim($_POST['descricao_cargo'] ?? '');
 
+        if ($cargo === '' || $periodo === '') {
+            header('Location: index.php?action=index');
+            exit;
+        }
+
         $perfilExistente = Perfil::buscarPrincipal();
         $perfil_id = $perfilExistente?->getId();
 
