@@ -3,100 +3,240 @@ $cursos = $cursos ?? [];
 $competencias = $competencias ?? [];
 $formacoes = $formacoes ?? [];
 $experiencias = $experiencias ?? [];
+$idiomas = $idiomas ?? [];
 ?>
 
-<main class="main-content">
-    <section class="content-block" id="sobre-cursos">
-        <h2 class="section-title">Cursos</h2>
+<main class="main-content sobre-page">
+  <div class="sobre-main-grid">
 
-        <?php if (!empty($cursos)): ?>
-            <div class="cursos-lista">
-                <?php foreach ($cursos as $curso): ?>
-                    <article class="curso-item">
-                        <?php if ($curso->getIcone() !== ''): ?>
-                            <i class="<?= htmlspecialchars($curso->getIcone(), ENT_QUOTES, 'UTF-8') ?>"></i>
-                        <?php endif; ?>
+    <!-- COLUNA ESQUERDA: Experiência -->
+    <div class="sobre-coluna-esquerda">
+      <section class="content-block" id="experience">
+        <h2 class="section-title">Experiência</h2>
+        <div class="timeline">
 
-                        <h3><?= htmlspecialchars($curso->getNomeCurso(), ENT_QUOTES, 'UTF-8') ?></h3>
-                        <p><strong>Instituição:</strong> <?= htmlspecialchars($curso->getNomeInstituicao(), ENT_QUOTES, 'UTF-8') ?></p>
-
-                        <?php if ($curso->getCertificacao() !== ''): ?>
-                            <p><strong>Certificação:</strong> <?= htmlspecialchars($curso->getCertificacao(), ENT_QUOTES, 'UTF-8') ?></p>
-                        <?php endif; ?>
-
-                        <?php if ($curso->getDescricaoCurso() !== ''): ?>
-                            <p><?= nl2br(htmlspecialchars($curso->getDescricaoCurso(), ENT_QUOTES, 'UTF-8')) ?></p>
-                        <?php endif; ?>
-                    </article>
-                <?php endforeach; ?>
+          <?php if (!empty($experiencias)): ?>
+            <?php foreach ($experiencias as $exp): ?>
+              <?php
+                $periodo = trim($exp->getPeriodo());
+                $empresa = trim($exp->getEmpresa());
+                $cargo   = trim($exp->getCargo());
+                $desc    = trim($exp->getDescricao());
+              ?>
+              <div class="timeline-item">
+                <div class="timeline-date">
+                  <?php if ($periodo !== ''): ?>
+                    <span class="period"><?= nl2br(htmlspecialchars($periodo, ENT_QUOTES, 'UTF-8')) ?></span>
+                  <?php endif; ?>
+                  <?php if ($empresa !== ''): ?>
+                    <span class="company"><?= htmlspecialchars($empresa, ENT_QUOTES, 'UTF-8') ?></span>
+                  <?php endif; ?>
+                </div>
+                <div class="timeline-details">
+                  <?php if ($cargo !== ''): ?>
+                    <h3 class="role"><?= htmlspecialchars($cargo, ENT_QUOTES, 'UTF-8') ?></h3>
+                  <?php endif; ?>
+                  <?php if ($desc !== ''): ?>
+                    <p class="desc"><?= nl2br(htmlspecialchars($desc, ENT_QUOTES, 'UTF-8')) ?></p>
+                  <?php endif; ?>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <div class="timeline-item">
+              <div class="timeline-date">
+                <span class="period">2020 -<br>Present</span>
+                <span class="company">Company</span>
+              </div>
+              <div class="timeline-details">
+                <h3 class="role">UX/UI Designer</h3>
+                <p class="desc">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed dolores aperiam tenetur
+                  perferendis inventore ipsum temporibus iure quis enim officia.</p>
+              </div>
             </div>
-        <?php else: ?>
-            <p>Nenhum curso cadastrado ainda.</p>
-        <?php endif; ?>
-    </section>
 
-    <section class="content-block" id="sobre-competencias">
-        <h2 class="section-title">Competências</h2>
-
-        <?php if (!empty($competencias)): ?>
-            <div class="skills-list">
-                <?php foreach ($competencias as $competencia): ?>
-                    <div class="skill-item">
-                        <span class="skill-name">
-                            <?= htmlspecialchars($competencia->getTituloCompetencia(), ENT_QUOTES, 'UTF-8') ?>
-                        </span>
-                        <span class="skill-level">
-                            <?= htmlspecialchars($competencia->getNivelCompetencia(), ENT_QUOTES, 'UTF-8') ?>
-                        </span>
-                    </div>
-                <?php endforeach; ?>
+            <div class="timeline-item">
+              <div class="timeline-date">
+                <span class="period">2018 - 2020</span>
+                <span class="company">Company</span>
+              </div>
+              <div class="timeline-details">
+                <h3 class="role">Junior UI Designer</h3>
+                <p class="desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa atque quos corporis placeat
+                  repellat provident.</p>
+              </div>
             </div>
-        <?php else: ?>
-            <p>Nenhuma competência cadastrada ainda.</p>
-        <?php endif; ?>
-    </section>
+          <?php endif; ?>
 
-    <section class="content-block" id="sobre-formacoes">
-        <h2 class="section-title">Formação Acadêmica</h2>
+        </div>
+      </section>
+    </div>
+
+    <!-- COLUNA DIREITA: Formação (em cima) e Idiomas (logo abaixo) -->
+    <aside class="sobre-coluna-direita">
+
+      <!-- Formação Acadêmica -->
+      <section class="content-block" id="sobre-formacoes">
+        <h2 class="section-title">Formação</h2>
 
         <?php if (!empty($formacoes)): ?>
-            <div class="formacoes-lista">
-                <?php foreach ($formacoes as $formacao): ?>
-                    <article class="formacao-item">
-                        <h3><?= htmlspecialchars($formacao->getNomeCurso(), ENT_QUOTES, 'UTF-8') ?></h3>
-                        <p><strong>Instituição:</strong> <?= htmlspecialchars($formacao->getInstituicao(), ENT_QUOTES, 'UTF-8') ?></p>
-                        <p><strong>Nível:</strong> <?= htmlspecialchars($formacao->getNivel(), ENT_QUOTES, 'UTF-8') ?></p>
-                        <?php if ($formacao->getEspecializacao() !== ''): ?>
-                            <p><strong>Especialização:</strong> <?= htmlspecialchars($formacao->getEspecializacao(), ENT_QUOTES, 'UTF-8') ?></p>
-                        <?php endif; ?>
-                    </article>
-                <?php endforeach; ?>
-            </div>
+          <div class="formacoes-lista">
+            <?php foreach ($formacoes as $item): ?>
+              <?php
+                if (is_array($item)) {
+                    $cursoItem = $item['nome_curso'] ?? $item['curso'] ?? '';
+                    $nivelItem = $item['nivel'] ?? '';
+                    $especializacaoItem = $item['especializacao'] ?? '';
+                    $instituicaoItem = $item['instituicao'] ?? '';
+                } else {
+                    $cursoItem = method_exists($item, 'getNomeCurso') ? $item->getNomeCurso() : '';
+                    $nivelItem = method_exists($item, 'getNivel') ? $item->getNivel() : '';
+                    $especializacaoItem = method_exists($item, 'getEspecializacao') ? $item->getEspecializacao() : '';
+                    $instituicaoItem = method_exists($item, 'getInstituicao') ? $item->getInstituicao() : '';
+                }
+              ?>
+              <div class="item-block-formacao">
+                <?php if ($cursoItem !== ''): ?>
+                  <h3 class="formacao-curso"><?= htmlspecialchars((string) $cursoItem, ENT_QUOTES, 'UTF-8') ?></h3>
+                <?php endif; ?>
+
+                <?php if ($instituicaoItem !== ''): ?>
+                  <p class="formacao-instituicao"><?= htmlspecialchars((string) $instituicaoItem, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endif; ?>
+
+                <?php if ($nivelItem !== '' || $especializacaoItem !== ''): ?>
+                  <p class="formacao-meta">
+                    <?= htmlspecialchars((string) $nivelItem, ENT_QUOTES, 'UTF-8') ?>
+                    <?php if ($nivelItem !== '' && $especializacaoItem !== ''): ?> • <?php endif; ?>
+                    <?= htmlspecialchars((string) $especializacaoItem, ENT_QUOTES, 'UTF-8') ?>
+                  </p>
+                <?php endif; ?>
+              </div>
+            <?php endforeach; ?>
+          </div>
         <?php else: ?>
-            <p>Nenhuma formação cadastrada ainda.</p>
+          <div class="formacoes-lista">
+            <div class="item-block-formacao">
+              <h3 class="formacao-curso">Sistemas de Informação</h3>
+              <p class="formacao-instituicao">UNIPAM</p>
+              <p class="formacao-meta">Graduação • Bacharel</p>
+            </div>
+          </div>
         <?php endif; ?>
+      </section>
+
+      <!-- Idiomas -->
+      <section class="content-block" id="sobre-idiomas">
+        <h2 class="section-title">Idiomas</h2>
+
+        <div class="languages-container">
+          <?php if (!empty($idiomas)): ?>
+            <?php foreach ($idiomas as $item): ?>
+              <?php
+                $idiomaNome = is_array($item) ? ($item['idioma'] ?? '') : $item->getIdioma();
+                $idiomaNivel = is_array($item) ? ($item['nivel'] ?? 0) : $item->getNivel();
+                $nivel = max(0, min(100, (int) preg_replace('/\D/', '', (string) $idiomaNivel)));
+              ?>
+              <div class="lang-item">
+                <div class="lang-header">
+                  <span><?= htmlspecialchars((string) $idiomaNome, ENT_QUOTES, 'UTF-8') ?></span>
+                  <span class="lang-percent"><?= $nivel ?>%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: <?= $nivel ?>%;"></div>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <div class="lang-item">
+              <div class="lang-header">
+                <span>English</span>
+                <span class="lang-percent">100%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-header">
+                <span>Spanish</span>
+                <span class="lang-percent">70%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 70%;"></div>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- LARGURA TOTAL (TODAS AS COLUNAS): Cursos -->
+    <section class="content-block sobre-full-width" id="sobre-cursos">
+      <h2 class="section-title">Cursos</h2>
+
+      <?php if (!empty($cursos)): ?>
+        <div class="cursos-grid">
+          <?php foreach ($cursos as $curso): ?>
+            <article class="curso-card">
+              <div class="curso-topo">
+                <?php if ($curso->getIcone() !== ''): ?>
+                  <span class="curso-icone">
+                    <i class="<?= htmlspecialchars($curso->getIcone(), ENT_QUOTES, 'UTF-8') ?>"></i>
+                  </span>
+                <?php endif; ?>
+                <h3 class="curso-nome"><?= htmlspecialchars($curso->getNomeCurso(), ENT_QUOTES, 'UTF-8') ?></h3>
+              </div>
+
+              <p class="curso-instituicao">
+                <strong>Instituição:</strong> <?= htmlspecialchars($curso->getNomeInstituicao(), ENT_QUOTES, 'UTF-8') ?>
+              </p>
+
+              <?php if ($curso->getCertificacao() !== ''): ?>
+                <p class="curso-certificacao">
+                  <strong>Certificação:</strong> <?= htmlspecialchars($curso->getCertificacao(), ENT_QUOTES, 'UTF-8') ?>
+                </p>
+              <?php endif; ?>
+
+              <?php if ($curso->getDescricaoCurso() !== ''): ?>
+                <p class="curso-desc"><?= nl2br(htmlspecialchars($curso->getDescricaoCurso(), ENT_QUOTES, 'UTF-8')) ?></p>
+              <?php endif; ?>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      <?php else: ?>
+        <p class="empty-msg">Nenhum curso cadastrado ainda.</p>
+      <?php endif; ?>
     </section>
 
-    <section class="content-block" id="sobre-experiencias" style="margin-bottom: 0;">
-        <h2 class="section-title">Experiência</h2>
+    <!-- LARGURA TOTAL (TODAS AS COLUNAS): Competências -->
+    <section class="content-block sobre-full-width" id="sobre-competencias">
+      <h2 class="section-title">Competências</h2>
 
-        <?php if (!empty($experiencias)): ?>
-            <div class="timeline">
-                <?php foreach ($experiencias as $experiencia): ?>
-                    <div class="timeline-item">
-                        <div class="timeline-date">
-                            <?= htmlspecialchars($experiencia->getPeriodo(), ENT_QUOTES, 'UTF-8') ?>
-                            <span><?= htmlspecialchars($experiencia->getEmpresa(), ENT_QUOTES, 'UTF-8') ?></span>
-                        </div>
-                        <div class="timeline-details">
-                            <h3 class="role"><?= htmlspecialchars($experiencia->getCargo(), ENT_QUOTES, 'UTF-8') ?></h3>
-                            <p class="desc"><?= nl2br(htmlspecialchars($experiencia->getDescricao(), ENT_QUOTES, 'UTF-8')) ?></p>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
+      <?php if (!empty($competencias)): ?>
+        <div class="skills-grid">
+          <?php foreach ($competencias as $competencia): ?>
+            <?php
+              $tituloSkill = $competencia->getTituloCompetencia();
+              $nivelNumerico = (int) preg_replace('/\D/', '', (string) $competencia->getNivelCompetencia());
+              $nivelSkill = max(0, min(100, $nivelNumerico));
+            ?>
+            <div class="skill-card">
+              <div class="skill-header">
+                <span class="skill-name"><?= htmlspecialchars($tituloSkill, ENT_QUOTES, 'UTF-8') ?></span>
+                <span class="skill-level"><?= htmlspecialchars($competencia->getNivelCompetencia(), ENT_QUOTES, 'UTF-8') ?></span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: <?= $nivelSkill ?>%;"></div>
+              </div>
             </div>
-        <?php else: ?>
-            <p>Nenhuma experiência cadastrada ainda.</p>
-        <?php endif; ?>
+          <?php endforeach; ?>
+        </div>
+      <?php else: ?>
+        <p class="empty-msg">Nenhuma competência cadastrada ainda.</p>
+      <?php endif; ?>
     </section>
+
+  </div>
 </main>
