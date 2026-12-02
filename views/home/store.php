@@ -21,7 +21,7 @@ $telefone = $telefone ?? '';
         >
       <?php else: ?>
         <img
-        src="/htdocs/site_pessoal/public/img/rosiane.jpeg"
+          src="/htdocs/site_pessoal/public/img/rosiane.jpeg"
           alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Rosiane Passos', ENT_QUOTES, 'UTF-8') ?>"
           class="avatar"
         >
@@ -56,7 +56,7 @@ $telefone = $telefone ?? '';
 
     <!-- Contato -->
     <section class="sidebar-block">
-      <h2 class="sidebar-title">CONTATO</h2>
+      <h2 class="sidebar-title">Contato</h2>
 
       <?php if (!empty($perfil)): ?>
         <ul class="contact-list">
@@ -80,11 +80,45 @@ $telefone = $telefone ?? '';
     <!-- Formação Acadêmica -->
     <div>
       <h2 class="sidebar-block-title">Formação</h2>
-      <div class="item-block">
-        <p class="date">2013 - 2018</p>
-        <p class="title">Bachelor Degree in Computer Science</p>
-        <p class="subtitle">Institution Name</p>
-      </div>
+      <?php if (!empty($formacoes)): ?>
+        <?php foreach ($formacoes as $item): ?>
+          <?php
+            if (is_array($item)) {
+                $cursoItem = $item['nome_curso'] ?? $item['curso'] ?? '';
+                $nivelItem = $item['nivel'] ?? '';
+                $especializacaoItem = $item['especializacao'] ?? '';
+                $instituicaoItem = $item['instituicao'] ?? '';
+            } else {
+                $cursoItem = method_exists($item, 'getNomeCurso') ? $item->getNomeCurso() : '';
+                $nivelItem = method_exists($item, 'getNivel') ? $item->getNivel() : '';
+                $especializacaoItem = method_exists($item, 'getEspecializacao') ? $item->getEspecializacao() : '';
+                $instituicaoItem = method_exists($item, 'getInstituicao') ? $item->getInstituicao() : '';
+            }
+          ?>
+          <div class="item-block">
+            <?php if ($cursoItem !== ''): ?>
+              <h3 class="title"><?= htmlspecialchars((string) $cursoItem, ENT_QUOTES, 'UTF-8') ?></h3>
+            <?php endif; ?>
+            <?php if ($nivelItem !== ''): ?>
+              <p class="subtitle"><?= htmlspecialchars((string) $nivelItem, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+             
+            <?php if ($instituicaoItem !== ''): ?>
+              <p class="subtitle"><?= htmlspecialchars((string) $instituicaoItem, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+            <?php if ($especializacaoItem !== ''): ?>
+              <p class="subtitle"><?= htmlspecialchars((string) $especializacaoItem, ENT_QUOTES, 'UTF-8') ?></p>
+           <?php endif; ?>
+          </div>
+        <?php endforeach; ?>
+      <?php else: ?>
+        <div class="item-block">
+          <h3 class="title">Sistemas de Informação</h3>
+           <p class="subtitle">UNIPAM</p>
+          <p class="subtitle">Graduação</p>
+          <p class="subtitle">Bacharel</p>
+        </div>
+      <?php endif; ?>
     </div>
 
     <hr class="divider">
@@ -93,15 +127,6 @@ $telefone = $telefone ?? '';
     <div>
       <h2 class="sidebar-block-title">Idiomas</h2>
       <div class="languages-container">
-        <!--
-         * A lógica de exibição "if (!empty($idiomas))" verifica se há idiomas vindos
-           do banco de dados.
-         * Se houver, o PHP percorre os registros reais e monta o HTML dinamicamente.
-         * Se estiver vazio, o "else" exibe um fallback (HTML fixo de exemplo) para a
-           seção não ficar em branco durante o desenvolvimento.
-         * Esses valores do "else" vêm direto do código HTML estático, assim o PHP gera o
-           HTML na hora a cada carregamento da página e o descarta ao terminar a resposta.
-        -->
         <?php if (!empty($idiomas)): ?>
           <?php foreach ($idiomas as $item): ?>
             <?php $nivel = max(0, min(100, (int) $item->getNivel())); ?>
@@ -141,83 +166,107 @@ $telefone = $telefone ?? '';
       </p>
     </section>
 
-    <!-- Experiência -->
-    <section class="content-block" id="experience">
-      <h2 class="section-title">Experiência</h2>
-      <div class="timeline">
+   <!-- Experiência -->
+<section class="content-block" id="experience">
+  <h2 class="section-title">Experiência</h2>
+  <div class="timeline">
 
+    <?php if (!empty($experiencias)): ?>
+      <?php foreach ($experiencias as $exp): ?>
+        <?php
+          $periodo = trim($exp->getPeriodo());
+          $empresa = trim($exp->getEmpresa());
+          $cargo   = trim($exp->getCargo());
+          $desc    = trim($exp->getDescricao());
+        ?>
         <div class="timeline-item">
           <div class="timeline-date">
-            2020 - Present
-            <span>Company</span>
+            <?php if ($periodo !== ''): ?>
+              <span class="period"><?= nl2br(htmlspecialchars($periodo, ENT_QUOTES, 'UTF-8')) ?></span>
+            <?php endif; ?>
+            <?php if ($empresa !== ''): ?>
+              <span class="company"><?= htmlspecialchars($empresa, ENT_QUOTES, 'UTF-8') ?></span>
+            <?php endif; ?>
           </div>
           <div class="timeline-details">
-            <h3 class="role">UX/UI Designer</h3>
-            <p class="desc">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed dolores aperiam tenetur
-              perferendis inventore ipsum temporibus iure quis enim officia.</p>
+            <?php if ($cargo !== ''): ?>
+              <h3 class="role"><?= htmlspecialchars($cargo, ENT_QUOTES, 'UTF-8') ?></h3>
+            <?php endif; ?>
+            <?php if ($desc !== ''): ?>
+              <p class="desc"><?= nl2br(htmlspecialchars($desc, ENT_QUOTES, 'UTF-8')) ?></p>
+            <?php endif; ?>
           </div>
         </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">
-            2018 - 2020
-            <span>Company</span>
-          </div>
-          <div class="timeline-details">
-            <h3 class="role">Junior UI Designer</h3>
-            <p class="desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa atque quos corporis placeat
-              repellat provident.</p>
-          </div>
+      <?php endforeach; ?>
+    <?php else: ?>
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="period">2020 -<br>Present</span>
+          <span class="company">Company</span>
         </div>
-
+        <div class="timeline-details">
+          <h3 class="role">UX/UI Designer</h3>
+          <p class="desc">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed dolores aperiam tenetur
+            perferendis inventore ipsum temporibus iure quis enim officia.</p>
+        </div>
       </div>
-    </section>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <span class="period">2018 - 2020</span>
+          <span class="company">Company</span>
+        </div>
+        <div class="timeline-details">
+          <h3 class="role">Junior UI Designer</h3>
+          <p class="desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa atque quos corporis placeat
+            repellat provident.</p>
+        </div>
+      </div>
+    <?php endif; ?>
+
+  </div>
+</section>
 
     <!-- Habilidades Profissionais -->
     <section class="content-block" id="skills">
       <h2 class="section-title">Competências</h2>
       <div class="skills-list">
-
-        <div class="skill-item">
-          <span class="skill-name">HTML</span>
-          <div class="skill-bar">
-            <div class="skill-progress" style="width: 95%;"></div>
+        <?php if (!empty($competencias)): ?>
+          <?php foreach ($competencias as $competencia): ?>
+            <?php
+              $tituloSkill = $competencia->getTituloCompetencia();
+              $nivelNumerico = (int) preg_replace('/\D/', '', $competencia->getNivelCompetencia());
+              $nivelSkill = max(0, min(100, $nivelNumerico));
+            ?>
+            <div class="skill-item">
+              <span class="skill-name"><?= htmlspecialchars($tituloSkill, ENT_QUOTES, 'UTF-8') ?></span>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: <?= $nivelSkill ?>%;"></div>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        <?php else: ?>
+          <div class="skill-item">
+            <span class="skill-name">HTML</span>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 95%;"></div>
+            </div>
           </div>
-        </div>
 
-        <div class="skill-item">
-          <span class="skill-name">CSS</span>
-          <div class="skill-bar">
-            <div class="skill-progress" style="width: 80%;"></div>
+          <div class="skill-item">
+            <span class="skill-name">CSS</span>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 80%;"></div>
+            </div>
           </div>
-        </div>
 
-        <div class="skill-item">
-          <span class="skill-name">JavaScript</span>
-          <div class="skill-bar">
-            <div class="skill-progress" style="width: 85%;"></div>
+          <div class="skill-item">
+            <span class="skill-name">JavaScript</span>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 85%;"></div>
+            </div>
           </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Hobbies -->
-    <section class="content-block" style="margin-bottom: 0;">
-      <h2 class="section-title">Hobbies</h2>
-      <div class="hobbies-grid">
-        <div class="hobby-item">
-          <i class="fa-solid fa-utensils"></i>
-          <span>Cooking</span>
-        </div>
-        <div class="hobby-item">
-          <i class="fa-solid fa-plane"></i>
-          <span>Flying</span>
-        </div>
-        <div class="hobby-item">
-          <i class="fa-solid fa-book-open"></i>
-          <span>Reading</span>
-        </div>
+        <?php endif; ?>
       </div>
     </section>
 
