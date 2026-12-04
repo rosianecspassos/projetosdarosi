@@ -7,6 +7,13 @@ $idiomas = $idiomas ?? [];
 ?>
 
 <main class="main-content sobre-page">
+  <header class="sobre-intro">
+    <span class="sobre-eyebrow">PORTFÓLIO PROFISSIONAL</span>
+    <h1>Sobre mim</h1>
+    <p>Minha trajetória, formação e conhecimentos</p>
+    <span class="sobre-intro-line" aria-hidden="true"></span>
+  </header>
+
   <div class="sobre-main-grid">
 
     <!-- COLUNA ESQUERDA: Experiência -->
@@ -18,10 +25,17 @@ $idiomas = $idiomas ?? [];
           <?php if (!empty($experiencias)): ?>
             <?php foreach ($experiencias as $exp): ?>
               <?php
-                $periodo = trim($exp->getPeriodo());
-                $empresa = trim($exp->getEmpresa());
-                $cargo   = trim($exp->getCargo());
-                $desc    = trim($exp->getDescricao());
+                if (is_array($exp)) {
+                    $periodo = trim((string) ($exp['periodo'] ?? ''));
+                    $empresa = trim((string) ($exp['empresa'] ?? ''));
+                    $cargo   = trim((string) ($exp['cargo'] ?? ''));
+                    $desc    = trim((string) ($exp['descricao_cargo'] ?? $exp['descricao'] ?? ''));
+                } else {
+                    $periodo = trim($exp->getPeriodo());
+                    $empresa = trim($exp->getEmpresa());
+                    $cargo   = trim($exp->getCargo());
+                    $desc    = trim($exp->getDescricao());
+                }
               ?>
               <div class="timeline-item">
                 <div class="timeline-date">
@@ -206,7 +220,39 @@ $idiomas = $idiomas ?? [];
           <?php endforeach; ?>
         </div>
       <?php else: ?>
-        <p class="empty-msg">Nenhum curso cadastrado ainda.</p>
+        <div class="cursos-grid">
+          <article class="curso-card">
+            <div class="curso-topo">
+              <span class="curso-icone">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </span>
+              <h3 class="curso-nome">Curso profissionalizante</h3>
+            </div>
+            <p class="curso-instituicao">
+              <strong>Instituição:</strong> Instituição exemplo
+            </p>
+            <p class="curso-certificacao">
+              <strong>Certificação:</strong> Certificado de conclusão
+            </p>
+            <p class="curso-desc">Formação complementar em desenvolvimento web, arquitetura e boas práticas.</p>
+          </article>
+
+          <article class="curso-card">
+            <div class="curso-topo">
+              <span class="curso-icone">
+                <i class="fa-solid fa-book-open"></i>
+              </span>
+              <h3 class="curso-nome">Outros cursos</h3>
+            </div>
+            <p class="curso-instituicao">
+              <strong>Instituição:</strong> Instituição exemplo
+            </p>
+            <p class="curso-certificacao">
+              <strong>Certificação:</strong> Formação livre
+            </p>
+            <p class="curso-desc">Atualizações contínuas em programação, bancos de dados e marketing digital.</p>
+          </article>
+        </div>
       <?php endif; ?>
     </section>
 
@@ -218,23 +264,40 @@ $idiomas = $idiomas ?? [];
         <div class="skills-grid">
           <?php foreach ($competencias as $competencia): ?>
             <?php
-              $tituloSkill = $competencia->getTituloCompetencia();
-              $nivelNumerico = (int) preg_replace('/\D/', '', (string) $competencia->getNivelCompetencia());
-              $nivelSkill = max(0, min(100, $nivelNumerico));
+              $tituloSkill = is_array($competencia)
+                  ? ($competencia['titulo_competencia'] ?? $competencia['titulo'] ?? $competencia['nome'] ?? '')
+                  : (method_exists($competencia, 'getTituloCompetencia') ? $competencia->getTituloCompetencia() : '');
             ?>
+            <?php if (trim((string) $tituloSkill) !== ''): ?>
+              <div class="skill-card">
+                <div class="skill-header">
+                  <span class="skill-name"><?= htmlspecialchars((string) $tituloSkill, ENT_QUOTES, 'UTF-8') ?></span>
+                </div>
+              </div>
+            <?php endif; ?>
+          <?php endforeach; ?>
+        </div>
+      <?php else: ?>
+        <?php
+        $competenciasExemplo = [
+            'PHP',
+            'Laravel',
+            'HTML',
+            'CSS',
+            'MySQL',
+            'Marketing',
+            'Gestão',
+        ];
+        ?>
+        <div class="skills-grid">
+          <?php foreach ($competenciasExemplo as $skill): ?>
             <div class="skill-card">
               <div class="skill-header">
-                <span class="skill-name"><?= htmlspecialchars($tituloSkill, ENT_QUOTES, 'UTF-8') ?></span>
-                <span class="skill-level"><?= htmlspecialchars($competencia->getNivelCompetencia(), ENT_QUOTES, 'UTF-8') ?></span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" style="width: <?= $nivelSkill ?>%;"></div>
+                <span class="skill-name"><?= htmlspecialchars($skill, ENT_QUOTES, 'UTF-8') ?></span>
               </div>
             </div>
           <?php endforeach; ?>
         </div>
-      <?php else: ?>
-        <p class="empty-msg">Nenhuma competência cadastrada ainda.</p>
       <?php endif; ?>
     </section>
 
