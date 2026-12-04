@@ -8,7 +8,7 @@ $idiomas = $idiomas ?? [];
 
 <main class="main-content sobre-page">
   <header class="sobre-intro">
-    <span class="sobre-eyebrow">PORTFÓLIO PROFISSIONAL</span>
+    <span class="sobre-eyebrow">Rosiane Cristina</span>
     <h1>Sobre mim</h1>
     <p>Minha trajetória, formação e conhecimentos</p>
     <span class="sobre-intro-line" aria-hidden="true"></span>
