@@ -1,0 +1,206 @@
+/* =========================================
+   GALERIA DE PROJETOS
+   ========================================= */
+.main-content.projetos-page {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  color: #455a64;
+}
+
+.projetos-intro {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.projetos-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #39a3a6;
+  margin-bottom: 6px;
+}
+
+.projetos-intro h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #232b2f;
+  margin-bottom: 6px;
+}
+
+.projetos-intro p {
+  font-size: 0.9rem;
+  color: #607d8b;
+}
+
+.projetos-intro-line {
+  display: block;
+  width: 56px;
+  height: 3px;
+  background-color: #39a3a6;
+  border-radius: 999px;
+  margin: 16px auto 0;
+}
+
+/* Grid da Galeria */
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.projeto-card {
+  background-color: #ffffff;
+  border: 1px solid #e0e6e9;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(35, 43, 47, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.projeto-card:hover {
+  transform: translateY(-4px);
+  border-color: #39a3a6;
+  box-shadow: 0 12px 24px rgba(35, 43, 47, 0.1);
+}
+
+/* Thumbnail / Capa */
+.projeto-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #f4f7f8;
+  overflow: hidden;
+  border-bottom: 1px solid #eef2f4;
+}
+
+.projeto-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.projeto-card:hover .projeto-thumb img {
+  transform: scale(1.04);
+}
+
+.projeto-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #232b2f 0%, #364147 65%, #39a3a6 160%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 2rem;
+}
+
+/* Conteúdo do Card */
+.projeto-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.projeto-titulo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #232b2f;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.projeto-descricao {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #607d8b;
+  margin-bottom: 16px;
+}
+
+/* Tags de Tecnologias */
+.projeto-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  margin-bottom: 18px;
+}
+
+.projeto-tags li {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #263238;
+  background-color: #eef6f6;
+  border: 1px solid #cde5e6;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Botões de Ação */
+.projeto-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.projeto-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.projeto-btn-primary {
+  background-color: #39a3a6;
+  color: #ffffff;
+}
+
+.projeto-btn-primary:hover {
+  background-color: #2e8587;
+}
+
+.projeto-btn-secondary {
+  background-color: transparent;
+  color: #263238;
+  border: 1px solid #cfd8dc;
+}
+
+.projeto-btn-secondary:hover {
+  border-color: #39a3a6;
+  color: #39a3a6;
+}
+
+/* Responsividade */
+@media (max-width: 960px) {
+  .projetos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .main-content.projetos-page {
+    padding: 28px 16px 44px;
+  }
+
+  .projetos-intro h1 {
+    font-size: 1.5rem;
+  }
+
+  .projetos-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
