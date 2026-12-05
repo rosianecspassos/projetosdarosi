@@ -5,9 +5,10 @@
   --sobre-fundo: #f3f5f6;
   --sobre-borda: #d8dfe2;
   --sobre-texto: #1e293b;
-  --sobre-secundario: #64748b;
+  --sobre-secundario: #b0bec5;
+  ;
   --sobre-petroleo: #243a3f;
-  --sobre-verde: #2d9d96;
+  --sobre-verde: #188ded;;
 
   width: min(100% - 32px, 1120px);
   max-width: 1120px;
@@ -38,7 +39,7 @@
 .sobre-page .sobre-eyebrow {
   display: inline-block;
   margin-bottom: 6px;
-  color: rgba(255, 255, 255, 0.72);
+  color: #b0bec5;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;

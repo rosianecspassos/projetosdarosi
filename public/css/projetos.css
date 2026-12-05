@@ -20,7 +20,7 @@
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #39a3a6;
+  color:#188ded;
   margin-bottom: 6px;
 }
 
@@ -40,7 +40,7 @@
   display: block;
   width: 56px;
   height: 3px;
-  background-color: #39a3a6;
+  background-color:#188ded;
   border-radius: 999px;
   margin: 16px auto 0;
 }
@@ -65,7 +65,7 @@
 
 .projeto-card:hover {
   transform: translateY(-4px);
-  border-color: #39a3a6;
+  border-color: #188ded;
   box-shadow: 0 12px 24px rgba(35, 43, 47, 0.1);
 }
 
@@ -169,18 +169,18 @@
 }
 
 .projeto-btn-primary:hover {
-  background-color: #2e8587;
+  background-color: #188ded;
 }
 
 .projeto-btn-secondary {
   background-color: transparent;
-  color: #263238;
+  color: #0b4f72;
   border: 1px solid #cfd8dc;
 }
 
 .projeto-btn-secondary:hover {
-  border-color: #39a3a6;
-  color: #39a3a6;
+  border-color: #188ded;
+  color: #188ded;
 }
 
 /* Responsividade */
