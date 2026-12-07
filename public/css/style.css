@@ -190,6 +190,13 @@ body {
 }
 
 /* Contato */
+.sidebar-title-contact{ 
+  color:#ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
 .contact-list p {
   font-size: 0.80rem;
   letter-spacing: 1px;
@@ -197,12 +204,6 @@ body {
 
 .contact-list i {
   margin-right: 5px;
-}
-
-.sidebar-title {
-  font-size: 0.85rem;
-  margin-bottom: 6px;
-  letter-spacing: 1px;
 }
 
 ul.contact-list {
