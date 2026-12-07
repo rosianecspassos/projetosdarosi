@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
 use app\models\Perfil;
@@ -25,12 +27,12 @@ class ProjetosController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: index.php?action=projetos');
+            header('Location: index.php?resource=projetos');
             exit;
         }
 
         $nome_projeto = trim($_POST['nome_projeto'] ?? '');
-        $imagem = trim($_POST['imagem'] ?? 'default.jpg');
+        $imagem = trim($_POST['imagem'] ?? '');
         $url_github = trim($_POST['url_github'] ?? '');
         $url_projeto = trim($_POST['url_projeto'] ?? '');
         $descricao_projeto = trim($_POST['descricao_projeto'] ?? '');
@@ -40,7 +42,7 @@ class ProjetosController
 
         $projeto = new Projeto(
             nome_projeto: $nome_projeto,
-            imagem: $imagem !== '' ? $imagem : 'default.jpg',
+            imagem: $imagem,
             url_github: $url_github,
             url_projeto: $url_projeto,
             descricao_projeto: $descricao_projeto,
@@ -49,7 +51,7 @@ class ProjetosController
 
         $projeto->atualizar();
 
-        header('Location: index.php?action=projetos');
+        header('Location: index.php?resource=projetos');
         exit;
     }
 }
