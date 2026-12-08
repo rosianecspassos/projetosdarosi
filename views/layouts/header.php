@@ -1,7 +1,6 @@
 <nav class="navbar">
   <a href="index.php" class="navbar-logo">
-    <div class="logo-placeholder">Img</div>
-    <span>Rosiane</span>
+    <div class="logo-placeholder"><img src="public/img/logo.png"> </div>
   </a>
   <ul class="navbar-menu">
     <li><a href="index.php">Home</a></li>
