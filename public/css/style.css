@@ -35,16 +35,12 @@ body {
   font-size: 1.1rem;
 }
 
-.logo-placeholder {
-  width: 32px;
-  height: 32px;
-  background-color: #188ded;
-  border-radius: 6px;
+.logo-placeholder img{
+  width:150px;
+  height: 65px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 680;
-  font-size: 0.9rem;
 }
 
 .navbar-menu {
