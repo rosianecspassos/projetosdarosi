@@ -383,6 +383,53 @@ ul.contact-list li::marker {
   text-align: center;
 }
 
+
+/* Botão "Ver tudo" abaixo das competências */
+.sobre-ver-tudo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.btn-ver-tudo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #232b2f;
+  border: 1.5px solid #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(35, 43, 47, 0.06);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-ver-tudo i {
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-ver-tudo:hover {
+  background-color: #188ded;
+  border-color: #188ded;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(24, 141, 237, 0.24);
+}
+
+.btn-ver-tudo:hover i {
+  transform: translateX(4px);
+}
+
+.btn-ver-tudo:focus-visible {
+  outline: 2px solid #188ded;
+  outline-offset: 3px;
+}
+
+
 /* Responsividade */
 @media (max-width: 768px) {
   .cv-container {
