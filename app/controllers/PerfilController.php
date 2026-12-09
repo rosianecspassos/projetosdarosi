@@ -34,11 +34,11 @@ class PerfilController
 
         require __DIR__ . '/../../views/templates/home.php';
     }
-
-    public function create(): void
+public function create(): void
     {
         $perfil = Perfil::buscarPrincipal();
 
+        $id = $perfil?->getId();
         $nome = $perfil?->getNome() ?? '';
         $titulo = $perfil?->getTitulo() ?? '';
         $resumo = $perfil?->getResumo() ?? '';
@@ -59,18 +59,37 @@ class PerfilController
         $nome = trim($_POST['nome'] ?? '');
         $titulo = trim($_POST['titulo'] ?? '');
         $resumo = trim($_POST['resumo'] ?? '');
-        $foto = trim($_POST['foto'] ?? '');
         $email = trim($_POST['email'] ?? '');
         $telefone = trim($_POST['telefone'] ?? '');
 
         $perfilExistente = Perfil::buscarPrincipal();
         $id = $perfilExistente?->getId();
+        $caminhoFoto = $perfilExistente?->getFotoPerfil() ?: self::FOTO_PADRAO;
+
+        if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
+            $extensao = strtolower(pathinfo($_FILES['foto']['name'], PATHINFO_EXTENSION));
+            $permitidas = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+
+            if (in_array($extensao, $permitidas, true)) {
+                $diretorioDestino = __DIR__ . '/../../public/img';
+                if (!is_dir($diretorioDestino)) {
+                    mkdir($diretorioDestino, 0755, true);
+                }
+
+                $nomeArquivo = 'perfil_' . uniqid('', true) . '.' . $extensao;
+                $destinoFisico = $diretorioDestino . '/' . $nomeArquivo;
+
+                if (move_uploaded_file($_FILES['foto']['tmp_name'], $destinoFisico)) {
+                    $caminhoFoto = '/htdocs/site_pessoal/public/img/' . $nomeArquivo;
+                }
+            }
+        }
 
         $perfil = new Perfil(
             nome: $nome,
             titulo: $titulo,
             resumo: $resumo,
-            fotoPerfil: $foto !== '' ? $foto : self::FOTO_PADRAO,
+            fotoPerfil: $caminhoFoto,
             email: $email,
             telefone: $telefone,
             id: $id
@@ -81,4 +100,5 @@ class PerfilController
         header('Location: index.php?resource=perfil');
         exit;
     }
+   
 }
