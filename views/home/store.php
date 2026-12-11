@@ -56,7 +56,7 @@ $telefone = $telefone ?? '';
 
     <!-- Contato -->
     <section class="sidebar-block">
-      <h2 class="sidebar-title">Contato</h2>
+      <h2 class="sidebar-title-contact">Contato</h2>
 
       <?php if (!empty($perfil)): ?>
         <ul class="contact-list">
@@ -278,10 +278,20 @@ $telefone = $telefone ?? '';
               </div>
             </div>
           <?php endforeach; ?>
-        </div>
+          </div>
       <?php endif; ?>
+         <div class="sobre-ver-tudo-wrap">
+      <a href="index.php?action=sobre" class="btn-ver-tudo">
+        <span>Ver tudo sobre mim</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
     </section>
 
+
+ 
+</section>
   </main>
 
 </div>
