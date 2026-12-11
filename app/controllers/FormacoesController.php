@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
 use app\models\Formacao;
@@ -7,10 +9,35 @@ use app\models\Perfil;
 
 class FormacoesController
 {
-    public function create(): void
+    public function index(): void
     {
         $perfil = Perfil::buscarPrincipal();
-        $perfil_id = $perfil?->getId();
+        $formacoes = $perfil !== null ? $perfil->getFormacoes() : Formacao::listarTodos();
+
+        require __DIR__ . '/../../views/templates/home.php';
+    }
+
+    public function sobre(): void
+{
+    $formacoes = Formacao::listarTodos();
+
+    require __DIR__ . '/../../views/templates/sobre.php';
+}
+
+    public function create(): void
+    {
+        $id = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : null;
+        $formacao = null;
+
+        if ($id !== null && method_exists(Formacao::class, 'buscarPorId')) {
+            $formacao = Formacao::buscarPorId($id);
+        }
+
+        $id             = $formacao?->getId() ?? '';
+        $nome_curso     = $formacao?->getNomeCurso() ?? '';
+        $instituicao    = $formacao?->getInstituicao() ?? '';
+        $nivel          = $formacao?->getNivel() ?? '';
+        $especializacao = $formacao?->getEspecializacao() ?? '';
 
         require __DIR__ . '/../../views/create/formacao.php';
     }
@@ -18,29 +45,35 @@ class FormacoesController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: index.php?action=index');
+            header('Location: /htdocs/site_pessoal/index.php?resource=formacoes');
             exit;
         }
 
-        $nome_curso = trim($_POST['nome_curso'] ?? '');
-        $instituicao = trim($_POST['instituicao'] ?? '');
-        $nivel = trim($_POST['nivel'] ?? '');
+        $id             = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : null;
+        $nome_curso     = trim($_POST['nome_curso'] ?? '');
+        $instituicao    = trim($_POST['instituicao'] ?? '');
+        $nivel          = trim($_POST['nivel'] ?? '');
         $especializacao = trim($_POST['especializacao'] ?? '');
 
-        $perfilExistente = Perfil::buscarPrincipal();
-        $perfil_id = $perfilExistente?->getId();
+        $perfil = Perfil::buscarPrincipal();
+        $perfilId = $perfil?->getId();
 
         $formacao = new Formacao(
-            nome_curso: $nome_curso,
-            instituicao: $instituicao,
-            nivel: $nivel,
-            especializacao: $especializacao,
-            perfil_id: $perfil_id
+            $nome_curso,
+            $instituicao,
+            $nivel,
+            $especializacao,
+            $perfilId,
+            $id
         );
 
-        $formacao->atualizar();
+        if (method_exists($formacao, 'salvar')) {
+            $formacao->salvar();
+        } elseif (method_exists($formacao, 'atualizar')) {
+            $formacao->atualizar();
+        }
 
-        header('Location: index.php?action=index');
+        header('Location: /htdocs/site_pessoal/index.php?resource=perfil');
         exit;
     }
 }
