@@ -5,10 +5,9 @@
   --sobre-fundo: #f3f5f6;
   --sobre-borda: #d8dfe2;
   --sobre-texto: #1e293b;
-  --sobre-secundario: #b0bec5;
-  ;
+  --sobre-secundario: #64748b;
   --sobre-petroleo: #243a3f;
-  --sobre-verde: #188ded;;
+  --sobre-verde: #188ded;
 
   width: min(100% - 32px, 1120px);
   max-width: 1120px;
@@ -137,13 +136,19 @@
    ========================================= */
 .sobre-page #experience .timeline {
   position: relative;
-  padding-left: 20px;
+  padding-left: 24px;
+}
+
+.sobre-page #experience .timeline::before,
+.sobre-page #experience .timeline::after {
+  content: none !important;
+  display: none !important;
 }
 
 .sobre-page #experience .timeline-item {
   position: relative;
   display: block;
-  padding: 0 0 20px;
+  padding: 0 0 22px;
   border: 0;
 }
 
@@ -151,29 +156,29 @@
   padding-bottom: 0;
 }
 
+/* Bolinha azul (10x10px, centro horizontal em left: -19px) */
 .sobre-page #experience .timeline-item::before {
   content: "";
   position: absolute;
-  left: -15px;
-  top: 8px;
-  bottom: -6px;
-  width: 2px;
-  background-color: var(--sobre-verde);
-}
-
-.sobre-page #experience .timeline-item:last-child::before {
-  display: none;
-}
-
-.sobre-page #experience .timeline-item::after {
-  content: "";
-  position: absolute;
-  left: -19px;
-  top: 5px;
+  left: -24px;
+  top: 4px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background-color: var(--sobre-verde);
+  z-index: 2;
+}
+
+/* Linha vertical única (2px de largura em left: -20px -> centro também em -19px) */
+.sobre-page #experience .timeline-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 14px;
+  bottom: -6px;
+  width: 2px;
+  background-color: var(--sobre-verde);
+  z-index: 1;
 }
 
 .sobre-page #experience .timeline-date {
@@ -182,6 +187,7 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 4px;
+  line-height: 1.4;
 }
 
 .sobre-page #experience .timeline-date .period {
@@ -204,6 +210,7 @@
   color: #1e293b;
   font-size: 1.05rem;
   font-weight: 600;
+  line-height: 1.35;
 }
 
 .sobre-page #experience .timeline-details .desc {
@@ -336,7 +343,7 @@
   flex: 0 0 34px;
   border-radius: 8px;
   color: var(--sobre-verde);
-  background: rgba(45, 157, 150, 0.12);
+  background: rgba(24, 141, 237, 0.12);
   font-size: 1rem;
 }
 

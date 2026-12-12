@@ -35,8 +35,8 @@ body {
   font-size: 1.1rem;
 }
 
-.logo-placeholder img{
-  width:150px;
+.logo-placeholder img {
+  width: 150px;
   height: 65px;
   display: flex;
   align-items: center;
@@ -85,7 +85,6 @@ body {
 .sidebar .item-block {
   margin-bottom: 18px;
   padding-bottom: 14px;
- 
 }
 
 .sidebar .item-block:last-child {
@@ -206,13 +205,14 @@ body {
 }
 
 /* Contato */
-.sidebar-title-contact{ 
-  color:#ffffff;
+.sidebar-title-contact {
+  color: #ffffff;
   font-weight: 600;
   font-size: 0.85rem;
   margin-bottom: 6px;
   letter-spacing: 1px;
 }
+
 .contact-list p {
   font-size: 0.80rem;
   letter-spacing: 1px;
@@ -301,46 +301,53 @@ ul.contact-list li::marker {
 /* Linha do tempo de Experiência */
 .timeline {
   position: relative;
-  padding-left: 20px;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 4px;
-  top: 5px;
-  bottom: 5px;
-  width: 2px;
-  background-color: #188ded;
+  padding-left: 22px;
 }
 
 .timeline-item {
   position: relative;
-  margin-bottom: 20px;
+  padding-bottom: 20px;
   display: flex;
-  gap: 20px;
+  align-items: flex-start;
+  gap: 24px;
 }
 
 .timeline-item:last-child {
-  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
+/* Linha vertical conectando apenas de uma bolinha até a próxima */
+.timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: 9px;
+  bottom: -5px;
+  width: 2px;
+  background-color: #188ded;
+}
+
+/* Bolinha alinhada ao topo do item */
 .timeline-item::before {
   content: '';
   position: absolute;
-  left: -20px;
+  left: -21px;
   top: 4px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background-color: #188ded;
+  z-index: 1;
 }
 
+/* Largura fixa para todos os cargos começarem na mesma coluna */
 .timeline-date {
-  min-width: 80px;
+  flex: 0 0 135px;
+  width: 135px;
   font-size: 0.7rem;
   font-weight: 680;
   color: #37474f;
+  line-height: 1.4;
 }
 
 .timeline-date span {
@@ -349,10 +356,16 @@ ul.contact-list li::marker {
   color: #78909c;
 }
 
+.timeline-details {
+  flex: 1;
+  min-width: 0;
+}
+
 .timeline-details .role {
   font-size: 0.82rem;
   font-weight: 680;
   color: #188ded;
+  line-height: 1.3;
   margin-bottom: 4px;
 }
 
@@ -403,7 +416,6 @@ ul.contact-list li::marker {
   text-align: center;
 }
 
-
 /* Botão "Ver tudo" abaixo das competências */
 .sobre-ver-tudo-wrap {
   display: flex;
@@ -449,7 +461,6 @@ ul.contact-list li::marker {
   outline-offset: 3px;
 }
 
-
 /* Responsividade */
 @media (max-width: 768px) {
   .cv-container {
@@ -471,6 +482,11 @@ ul.contact-list li::marker {
   #experience .timeline-item {
     flex-direction: column;
     gap: 0.6rem;
+  }
+
+  #experience .timeline-date {
+    flex: none;
+    width: 100%;
   }
 }
 
