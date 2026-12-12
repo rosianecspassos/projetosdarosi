@@ -11,19 +11,26 @@ class Idioma
 {
     private ?int $id;
     private ?int $perfil_id;
-    private string $idioma;
-    private int $nivel;
+    private string $nome_idioma;
+    private int $nivel_idioma;
+
+    public const NIVEIS_MAP = [
+        25  => 'Básico',
+        50  => 'Intermediário',
+        85  => 'Fluente',
+        100 => 'Nativo',
+    ];
 
     public function __construct(
-        string $idioma,
-        int $nivel,
+        string $nome_idioma,
+        int $nivel_idioma,
         ?int $perfil_id = null,
         ?int $id = null
     ) {
         $this->id = $id;
         $this->perfil_id = $perfil_id;
-        $this->idioma = $idioma;
-        $this->nivel = max(0, min(100, $nivel));
+        $this->nome_idioma = $nome_idioma;
+        $this->nivel_idioma = max(0, min(100, $nivel_idioma));
     }
 
     public function getId(): ?int
@@ -36,14 +43,14 @@ class Idioma
         return $this->perfil_id;
     }
 
-    public function getIdioma(): string
+    public function getNomeIdioma(): string
     {
-        return $this->idioma;
+        return $this->nome_idioma;
     }
 
-    public function getNivel(): int
+    public function getNivelIdioma(): int
     {
-        return $this->nivel;
+        return $this->nivel_idioma;
     }
 
     public function salvar(): bool
@@ -53,26 +60,26 @@ class Idioma
         if ($this->id !== null) {
             $sql = "UPDATE idiomas
                     SET perfil_id = :perfil_id,
-                        idioma = :idioma,
-                        nivel = :nivel
+                        nome_idioma = :nome_idioma,
+                        nivel_idioma = :nivel_idioma
                     WHERE id = :id";
             $stmt = $pdo->prepare($sql);
 
             return $stmt->execute([
-                ':perfil_id' => $this->perfil_id,
-                ':idioma' => $this->idioma,
-                ':nivel' => $this->nivel,
-                ':id' => $this->id,
+                ':perfil_id'    => $this->perfil_id,
+                ':nome_idioma'  => $this->nome_idioma,
+                ':nivel_idioma' => $this->nivel_idioma,
+                ':id'           => $this->id,
             ]);
         }
 
-        $sql = "INSERT INTO idiomas (perfil_id, idioma, nivel)
-                VALUES (:perfil_id, :idioma, :nivel)";
+        $sql = "INSERT INTO idiomas (perfil_id, nome_idioma, nivel_idioma)
+                VALUES (:perfil_id, :nome_idioma, :nivel_idioma)";
         $stmt = $pdo->prepare($sql);
         $ok = $stmt->execute([
-            ':perfil_id' => $this->perfil_id,
-            ':idioma' => $this->idioma,
-            ':nivel' => $this->nivel,
+            ':perfil_id'    => $this->perfil_id,
+            ':nome_idioma'  => $this->nome_idioma,
+            ':nivel_idioma' => $this->nivel_idioma,
         ]);
 
         if ($ok) {
@@ -82,19 +89,37 @@ class Idioma
         return $ok;
     }
 
+    public static function buscarPorId(int $id): ?self
+    {
+        $pdo = Conexao::getInstancia();
+        $stmt = $pdo->prepare("SELECT * FROM idiomas WHERE id = :id LIMIT 1");
+        $stmt->execute([':id' => $id]);
+        $dados = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$dados) {
+            return null;
+        }
+
+        return new self(
+            (string) ($dados['nome_idioma'] ?? ''),
+            isset($dados['nivel_idioma']) ? (int) $dados['nivel_idioma'] : 0,
+            isset($dados['perfil_id']) ? (int) $dados['perfil_id'] : null,
+            isset($dados['id']) ? (int) $dados['id'] : null
+        );
+    }
+
     /** @return self[] */
     public static function listarTodos(): array
     {
         $pdo = Conexao::getInstancia();
-
         $stmt = $pdo->query("SELECT * FROM idiomas ORDER BY id ASC");
         $linhas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         $idiomas = [];
         foreach ($linhas as $dados) {
             $idiomas[] = new self(
-                (string) ($dados['idioma'] ?? ''),
-                isset($dados['nivel']) ? (int) $dados['nivel'] : 0,
+                (string) ($dados['nome_idioma'] ?? ''),
+                isset($dados['nivel_idioma']) ? (int) $dados['nivel_idioma'] : 0,
                 isset($dados['perfil_id']) ? (int) $dados['perfil_id'] : null,
                 isset($dados['id']) ? (int) $dados['id'] : null
             );

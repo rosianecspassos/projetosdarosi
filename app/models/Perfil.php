@@ -218,7 +218,6 @@ class Perfil
         foreach ($linhas as $dados) {
             $competencias[] = new Competencia(
                 (string) ($dados['titulo_competencia'] ?? ''),
-                (string) ($dados['nivel_competencia'] ?? ''),
                 isset($dados['perfil_id']) ? (int) $dados['perfil_id'] : null,
                 isset($dados['id']) ? (int) $dados['id'] : null
             );
@@ -228,6 +227,7 @@ class Perfil
     }
 
     /** @return Idioma[] */
+   /** @return Idioma[] */
     public function getIdiomas(): array
     {
         if ($this->id === null) {
@@ -242,8 +242,8 @@ class Perfil
         $idiomas = [];
         foreach ($linhas as $dados) {
             $idiomas[] = new Idioma(
-                (string) ($dados['idioma'] ?? ''),
-                isset($dados['nivel']) ? (int) $dados['nivel'] : 0,
+                (string) ($dados['nome_idioma'] ?? ''),
+                isset($dados['nivel_idioma']) ? (int) $dados['nivel_idioma'] : 0,
                 isset($dados['perfil_id']) ? (int) $dados['perfil_id'] : null,
                 isset($dados['id']) ? (int) $dados['id'] : null
             );
@@ -251,7 +251,6 @@ class Perfil
 
         return $idiomas;
     }
-
     /** @return RedeSocial[] */
     public function getRedesSociais(): array
     {
