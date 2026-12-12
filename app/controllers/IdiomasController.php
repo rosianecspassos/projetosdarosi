@@ -9,10 +9,30 @@ use app\models\Perfil;
 
 class IdiomasController
 {
-    public function create(): void
+    public function index(): void
     {
         $perfil = Perfil::buscarPrincipal();
-        $perfil_id = $perfil?->getId();
+        $idiomas = $perfil !== null ? $perfil->getIdiomas() : Idioma::listarTodos();
+
+        require __DIR__ . '/../../views/templates/home.php';
+    }
+
+    public function sobre(): void
+    {
+        $perfil = Perfil::buscarPrincipal();
+        $idiomas = $perfil !== null ? $perfil->getIdiomas() : Idioma::listarTodos();
+
+        require __DIR__ . '/../../views/templates/sobre.php';
+    }
+
+    public function create(): void
+    {
+        $id = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : null;
+        $idioma = $id !== null ? Idioma::buscarPorId($id) : null;
+
+        $id = $idioma?->getId() ?? '';
+        $nome_idioma = $idioma?->getNomeIdioma() ?? '';
+        $nivel_idioma = $idioma?->getNivelIdioma() ?? '';
 
         require __DIR__ . '/../../views/create/idioma.php';
     }
@@ -20,25 +40,27 @@ class IdiomasController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: index.php');
+            header('Location: /htdocs/site_pessoal/index.php?resource=idiomas');
             exit;
         }
 
-        $idiomaNome = trim($_POST['idioma'] ?? '');
-        $nivel = (int) ($_POST['nivel'] ?? 0);
+        $id = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : null;
+        $nome_idioma = trim($_POST['nome_idioma'] ?? '');
+        $nivel_idioma = (int) ($_POST['nivel_idioma'] ?? 0);
 
         $perfil = Perfil::buscarPrincipal();
-        $perfil_id = $perfil?->getId();
+        $perfilId = $perfil?->getId();
 
         $idioma = new Idioma(
-            idioma: $idiomaNome,
-            nivel: $nivel,
-            perfil_id: $perfil_id
+            $nome_idioma,
+            $nivel_idioma,
+            $perfilId,
+            $id
         );
 
         $idioma->salvar();
 
-        header('Location: index.php');
+        header('Location: /htdocs/site_pessoal/index.php?resource=perfil');
         exit;
     }
 }
