@@ -18,11 +18,12 @@ class FormacoesController
     }
 
     public function sobre(): void
-{
-    $formacoes = Formacao::listarTodos();
+    {
+        $perfil = Perfil::buscarPrincipal();
+        $formacoes = $perfil !== null ? $perfil->getFormacoes() : Formacao::listarTodos();
 
-    require __DIR__ . '/../../views/templates/sobre.php';
-}
+        require __DIR__ . '/../../views/templates/sobre.php';
+    }
 
     public function create(): void
     {
@@ -54,6 +55,11 @@ class FormacoesController
         $instituicao    = trim($_POST['instituicao'] ?? '');
         $nivel          = trim($_POST['nivel'] ?? '');
         $especializacao = trim($_POST['especializacao'] ?? '');
+
+        if ($nome_curso === '' || $instituicao === '') {
+            header('Location: /htdocs/site_pessoal/index.php?resource=formacoes&action=create');
+            exit;
+        }
 
         $perfil = Perfil::buscarPrincipal();
         $perfilId = $perfil?->getId();

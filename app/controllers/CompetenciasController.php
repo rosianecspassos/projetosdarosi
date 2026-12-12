@@ -23,14 +23,12 @@ class CompetenciasController
         }
 
         $titulo_competencia = trim($_POST['titulo_competencia'] ?? '');
-        $nivel_competencia = trim($_POST['nivel_competencia'] ?? '');
-
+     
         $perfilExistente = Perfil::buscarPrincipal();
         $perfil_id = $perfilExistente?->getId();
 
         $competencia = new Competencia(
             titulo_competencia: $titulo_competencia,
-            nivel_competencia: $nivel_competencia,
             perfil_id: $perfil_id
         );
 
