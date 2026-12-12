@@ -22,36 +22,53 @@ $idiomas = $idiomas ?? [];
         <h2 class="section-title">Experiência</h2>
         <div class="timeline">
 
-          <?php if (!empty($experiencias)): ?>
-            <?php foreach ($experiencias as $exp): ?>
-              <?php
+          <?php
+          $experienciasValidas = [];
+          if (!empty($experiencias)) {
+            foreach ($experiencias as $exp) {
               if (is_array($exp)) {
                 $periodo = trim((string) ($exp['periodo'] ?? ''));
                 $empresa = trim((string) ($exp['empresa'] ?? ''));
                 $cargo = trim((string) ($exp['cargo'] ?? ''));
                 $desc = trim((string) ($exp['descricao_cargo'] ?? $exp['descricao'] ?? ''));
               } else {
-                $periodo = trim($exp->getPeriodo());
-                $empresa = trim($exp->getEmpresa());
-                $cargo = trim($exp->getCargo());
-                $desc = trim($exp->getDescricao());
+                $periodo = trim((string) (method_exists($exp, 'getPeriodo') ? $exp->getPeriodo() : ''));
+                $empresa = trim((string) (method_exists($exp, 'getEmpresa') ? $exp->getEmpresa() : ''));
+                $cargo = trim((string) (method_exists($exp, 'getCargo') ? $exp->getCargo() : ''));
+                $desc = trim((string) (method_exists($exp, 'getDescricao') ? $exp->getDescricao() : ''));
               }
-              ?>
+
+              if ($periodo === '' && $empresa === '' && $cargo === '' && $desc === '') {
+                continue;
+              }
+
+              $experienciasValidas[] = [
+                'periodo' => $periodo,
+                'empresa' => $empresa,
+                'cargo' => $cargo,
+                'desc' => $desc,
+              ];
+            }
+          }
+          ?>
+
+          <?php if (!empty($experienciasValidas)): ?>
+            <?php foreach ($experienciasValidas as $expItem): ?>
               <div class="timeline-item">
                 <div class="timeline-date">
-                  <?php if ($periodo !== ''): ?>
-                    <span class="period"><?= nl2br(htmlspecialchars($periodo, ENT_QUOTES, 'UTF-8')) ?></span>
+                  <?php if ($expItem['periodo'] !== ''): ?>
+                    <span class="period"><?= nl2br(htmlspecialchars($expItem['periodo'], ENT_QUOTES, 'UTF-8')) ?></span>
                   <?php endif; ?>
-                  <?php if ($empresa !== ''): ?>
-                    <span class="company"><?= htmlspecialchars($empresa, ENT_QUOTES, 'UTF-8') ?></span>
+                  <?php if ($expItem['empresa'] !== ''): ?>
+                    <span class="company"><?= htmlspecialchars($expItem['empresa'], ENT_QUOTES, 'UTF-8') ?></span>
                   <?php endif; ?>
                 </div>
                 <div class="timeline-details">
-                  <?php if ($cargo !== ''): ?>
-                    <h3 class="role"><?= htmlspecialchars($cargo, ENT_QUOTES, 'UTF-8') ?></h3>
+                  <?php if ($expItem['cargo'] !== ''): ?>
+                    <h3 class="role"><?= htmlspecialchars($expItem['cargo'], ENT_QUOTES, 'UTF-8') ?></h3>
                   <?php endif; ?>
-                  <?php if ($desc !== ''): ?>
-                    <p class="desc"><?= nl2br(htmlspecialchars($desc, ENT_QUOTES, 'UTF-8')) ?></p>
+                  <?php if ($expItem['desc'] !== ''): ?>
+                    <p class="desc"><?= nl2br(htmlspecialchars($expItem['desc'], ENT_QUOTES, 'UTF-8')) ?></p>
                   <?php endif; ?>
                 </div>
               </div>
@@ -93,36 +110,53 @@ $idiomas = $idiomas ?? [];
       <section class="content-block" id="sobre-formacoes">
         <h2 class="section-title">Formação</h2>
 
-        <?php if (!empty($formacoes)): ?>
+        <?php
+        $formacoesValidas = [];
+        if (!empty($formacoes)) {
+          foreach ($formacoes as $item) {
+            if (is_array($item)) {
+              $cursoItem = trim((string) ($item['nome_curso'] ?? $item['curso'] ?? ''));
+              $nivelItem = trim((string) ($item['nivel'] ?? ''));
+              $especializacaoItem = trim((string) ($item['especializacao'] ?? ''));
+              $instituicaoItem = trim((string) ($item['instituicao'] ?? ''));
+            } else {
+              $cursoItem = trim((string) (method_exists($item, 'getNomeCurso') ? $item->getNomeCurso() : ''));
+              $nivelItem = trim((string) (method_exists($item, 'getNivel') ? $item->getNivel() : ''));
+              $especializacaoItem = trim((string) (method_exists($item, 'getEspecializacao') ? $item->getEspecializacao() : ''));
+              $instituicaoItem = trim((string) (method_exists($item, 'getInstituicao') ? $item->getInstituicao() : ''));
+            }
+
+            if ($cursoItem === '' && $instituicaoItem === '' && $nivelItem === '' && $especializacaoItem === '') {
+              continue;
+            }
+
+            $formacoesValidas[] = [
+              'curso' => $cursoItem,
+              'instituicao' => $instituicaoItem,
+              'nivel' => $nivelItem,
+              'especializacao' => $especializacaoItem,
+            ];
+          }
+        }
+        ?>
+
+        <?php if (!empty($formacoesValidas)): ?>
           <div class="formacoes-lista">
-            <?php foreach ($formacoes as $item): ?>
-              <?php
-              if (is_array($item)) {
-                $cursoItem = $item['nome_curso'] ?? $item['curso'] ?? '';
-                $nivelItem = $item['nivel'] ?? '';
-                $especializacaoItem = $item['especializacao'] ?? '';
-                $instituicaoItem = $item['instituicao'] ?? '';
-              } else {
-                $cursoItem = method_exists($item, 'getNomeCurso') ? $item->getNomeCurso() : '';
-                $nivelItem = method_exists($item, 'getNivel') ? $item->getNivel() : '';
-                $especializacaoItem = method_exists($item, 'getEspecializacao') ? $item->getEspecializacao() : '';
-                $instituicaoItem = method_exists($item, 'getInstituicao') ? $item->getInstituicao() : '';
-              }
-              ?>
+            <?php foreach ($formacoesValidas as $formItem): ?>
               <div class="item-block-formacao">
-                <?php if ($cursoItem !== ''): ?>
-                  <h3 class="formacao-curso"><?= htmlspecialchars((string) $cursoItem, ENT_QUOTES, 'UTF-8') ?></h3>
+                <?php if ($formItem['curso'] !== ''): ?>
+                  <h3 class="formacao-curso"><?= htmlspecialchars($formItem['curso'], ENT_QUOTES, 'UTF-8') ?></h3>
                 <?php endif; ?>
 
-                <?php if ($instituicaoItem !== ''): ?>
-                  <p class="formacao-instituicao"><?= htmlspecialchars((string) $instituicaoItem, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php if ($formItem['instituicao'] !== ''): ?>
+                  <p class="formacao-instituicao"><?= htmlspecialchars($formItem['instituicao'], ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endif; ?>
 
-                <?php if ($nivelItem !== '' || $especializacaoItem !== ''): ?>
+                <?php if ($formItem['nivel'] !== '' || $formItem['especializacao'] !== ''): ?>
                   <p class="formacao-meta">
-                    <?= htmlspecialchars((string) $nivelItem, ENT_QUOTES, 'UTF-8') ?>
-                    <?php if ($nivelItem !== '' && $especializacaoItem !== ''): ?> • <?php endif; ?>
-                    <?= htmlspecialchars((string) $especializacaoItem, ENT_QUOTES, 'UTF-8') ?>
+                    <?= htmlspecialchars($formItem['nivel'], ENT_QUOTES, 'UTF-8') ?>
+                    <?php if ($formItem['nivel'] !== '' && $formItem['especializacao'] !== ''): ?> • <?php endif; ?>
+                    <?= htmlspecialchars($formItem['especializacao'], ENT_QUOTES, 'UTF-8') ?>
                   </p>
                 <?php endif; ?>
               </div>
@@ -144,20 +178,35 @@ $idiomas = $idiomas ?? [];
         <h2 class="section-title">Idiomas</h2>
 
         <div class="languages-container">
-          <?php if (!empty($idiomas)): ?>
-            <?php foreach ($idiomas as $item): ?>
-              <?php
-              $idiomaNome = is_array($item) ? ($item['nome_idioma'] ?? '') : $item->getNomeIdioma();
+          <?php
+          $idiomasValidos = [];
+          if (!empty($idiomas)) {
+            foreach ($idiomas as $item) {
+              $idiomaNome = trim((string) (is_array($item) ? ($item['nome_idioma'] ?? '') : $item->getNomeIdioma()));
               $idiomaNivel = is_array($item) ? ($item['nivel_idioma'] ?? 0) : $item->getNivelIdioma();
               $nivel_idioma = max(0, min(100, (int) preg_replace('/\D/', '', (string) $idiomaNivel)));
-              ?>
+
+              if ($idiomaNome === '') {
+                continue;
+              }
+
+              $idiomasValidos[] = [
+                'nome' => $idiomaNome,
+                'nivel' => $nivel_idioma,
+              ];
+            }
+          }
+          ?>
+
+          <?php if (!empty($idiomasValidos)): ?>
+            <?php foreach ($idiomasValidos as $langItem): ?>
               <div class="lang-item">
                 <div class="lang-header">
-                  <span><?= htmlspecialchars((string) $idiomaNome, ENT_QUOTES, 'UTF-8') ?></span>
-                  <span class="lang-percent"><?= $nivel_idioma ?>%</span>
+                  <span><?= htmlspecialchars($langItem['nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                  <span class="lang-percent"><?= $langItem['nivel'] ?>%</span>
                 </div>
                 <div class="progress-bar-bg">
-                  <div class="progress-bar-fill" style="width: <?= $nivel_idioma ?>%;"></div>
+                  <div class="progress-bar-fill" style="width: <?= $langItem['nivel'] ?>%;"></div>
                 </div>
               </div>
             <?php endforeach; ?>
@@ -260,21 +309,30 @@ $idiomas = $idiomas ?? [];
     <section class="content-block sobre-full-width" id="sobre-competencias">
       <h2 class="section-title">Competências</h2>
 
-      <?php if (!empty($competencias)): ?>
+      <?php
+      $competenciasValidas = [];
+      if (!empty($competencias)) {
+        foreach ($competencias as $competencia) {
+          $tituloSkill = is_array($competencia)
+            ? ($competencia['titulo_competencia'] ?? $competencia['titulo'] ?? $competencia['nome'] ?? '')
+            : (method_exists($competencia, 'getTituloCompetencia') ? $competencia->getTituloCompetencia() : '');
+          $tituloSkill = trim((string) $tituloSkill);
+
+          if ($tituloSkill !== '') {
+            $competenciasValidas[] = $tituloSkill;
+          }
+        }
+      }
+      ?>
+
+      <?php if (!empty($competenciasValidas)): ?>
         <div class="skills-grid">
-          <?php foreach ($competencias as $competencia): ?>
-            <?php
-            $tituloSkill = is_array($competencia)
-              ? ($competencia['titulo_competencia'] ?? $competencia['titulo'] ?? $competencia['nome'] ?? '')
-              : (method_exists($competencia, 'getTituloCompetencia') ? $competencia->getTituloCompetencia() : '');
-            ?>
-            <?php if (trim((string) $tituloSkill) !== ''): ?>
-              <div class="skill-card">
-                <div class="skill-header">
-                  <span class="skill-name"><?= htmlspecialchars((string) $tituloSkill, ENT_QUOTES, 'UTF-8') ?></span>
-                </div>
+          <?php foreach ($competenciasValidas as $tituloSkill): ?>
+            <div class="skill-card">
+              <div class="skill-header">
+                <span class="skill-name"><?= htmlspecialchars($tituloSkill, ENT_QUOTES, 'UTF-8') ?></span>
               </div>
-            <?php endif; ?>
+            </div>
           <?php endforeach; ?>
         </div>
       <?php else: ?>
@@ -303,3 +361,4 @@ $idiomas = $idiomas ?? [];
 
   </div>
 </main>
+
