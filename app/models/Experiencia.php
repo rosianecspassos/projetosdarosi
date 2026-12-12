@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use app\config\Conexao;
@@ -30,12 +32,40 @@ class Experiencia
         $this->descricao_cargo = $descricao_cargo;
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getPerfilId(): ?int { return $this->perfil_id; }
-    public function getCargo(): string { return $this->cargo; }
-    public function getEmpresa(): string { return $this->empresa; }
-    public function getPeriodo(): string { return $this->periodo; }
-    public function getDescricao(): string { return $this->descricao_cargo; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getPerfilId(): ?int
+    {
+        return $this->perfil_id;
+    }
+
+    public function getCargo(): string
+    {
+        return $this->cargo;
+    }
+
+    public function getEmpresa(): string
+    {
+        return $this->empresa;
+    }
+
+    public function getPeriodo(): string
+    {
+        return $this->periodo;
+    }
+
+    public function getDescricao(): string
+    {
+        return $this->descricao_cargo;
+    }
+
+    public function salvar(): bool
+    {
+        return $this->atualizar();
+    }
 
     public function atualizar(): bool
     {
@@ -50,13 +80,14 @@ class Experiencia
                         descricao_cargo = :descricao_cargo
                     WHERE id = :id";
             $stmt = $pdo->prepare($sql);
+
             return $stmt->execute([
-                ':perfil_id' => $this->perfil_id,
-                ':cargo' => $this->cargo,
-                ':empresa' => $this->empresa,
-                ':periodo' => $this->periodo,
+                ':perfil_id'       => $this->perfil_id,
+                ':cargo'           => $this->cargo,
+                ':empresa'         => $this->empresa,
+                ':periodo'         => $this->periodo,
                 ':descricao_cargo' => $this->descricao_cargo,
-                ':id' => $this->id,
+                ':id'              => $this->id,
             ]);
         }
 
@@ -64,10 +95,10 @@ class Experiencia
                 VALUES (:perfil_id, :cargo, :empresa, :periodo, :descricao_cargo)";
         $stmt = $pdo->prepare($sql);
         $ok = $stmt->execute([
-            ':perfil_id' => $this->perfil_id,
-            ':cargo' => $this->cargo,
-            ':empresa' => $this->empresa,
-            ':periodo' => $this->periodo,
+            ':perfil_id'       => $this->perfil_id,
+            ':cargo'           => $this->cargo,
+            ':empresa'         => $this->empresa,
+            ':periodo'         => $this->periodo,
             ':descricao_cargo' => $this->descricao_cargo,
         ]);
 
@@ -123,3 +154,9 @@ class Experiencia
         return $experiencias;
     }
 }
+
+
+
+
+
+
