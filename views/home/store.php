@@ -14,17 +14,11 @@ $telefone = $telefone ?? '';
     <!-- Foto e Nome -->
     <div class="profile-section">
       <?php if ($fotoPerfil !== ''): ?>
-        <img
-          src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>"
-          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Foto de perfil', ENT_QUOTES, 'UTF-8') ?>"
-          class="avatar"
-        >
+        <img src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>"
+          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Foto de perfil', ENT_QUOTES, 'UTF-8') ?>" class="avatar">
       <?php else: ?>
-        <img
-          src="/htdocs/site_pessoal/public/img/rosiane.jpeg"
-          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Rosiane Passos', ENT_QUOTES, 'UTF-8') ?>"
-          class="avatar"
-        >
+        <img src="/htdocs/site_pessoal/public/img/rosiane.jpeg"
+          alt="<?= htmlspecialchars($nome !== '' ? $nome : 'Rosiane Passos', ENT_QUOTES, 'UTF-8') ?>" class="avatar">
       <?php endif; ?>
       <h1 class="profile-name"><?= htmlspecialchars($nome, ENT_QUOTES, 'UTF-8') ?></h1>
       <p class="profile-title"><?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?></p>
@@ -36,13 +30,9 @@ $telefone = $telefone ?? '';
       <div class="social-links">
         <?php if (!empty($redesSociais)): ?>
           <?php foreach ($redesSociais as $rede): ?>
-            <a
-              href="<?= htmlspecialchars($rede->getUrl(), ENT_QUOTES, 'UTF-8') ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="<?= htmlspecialchars($rede->getNome(), ENT_QUOTES, 'UTF-8') ?>"
-              class="social-btn"
-            >
+            <a href="<?= htmlspecialchars($rede->getUrl(), ENT_QUOTES, 'UTF-8') ?>" target="_blank"
+              rel="noopener noreferrer" aria-label="<?= htmlspecialchars($rede->getNome(), ENT_QUOTES, 'UTF-8') ?>"
+              class="social-btn">
               <i class="<?= htmlspecialchars($rede->getIcone(), ENT_QUOTES, 'UTF-8') ?>"></i>
             </a>
           <?php endforeach; ?>
@@ -62,7 +52,9 @@ $telefone = $telefone ?? '';
         <ul class="contact-list">
           <?php if ($perfil->getEmailContato() !== ''): ?>
             <li>
-              <p><i class="fa-solid fa-envelope"></i><?= htmlspecialchars($perfil->getEmailContato(), ENT_QUOTES, 'UTF-8') ?></p>
+              <p><i
+                  class="fa-solid fa-envelope"></i><?= htmlspecialchars($perfil->getEmailContato(), ENT_QUOTES, 'UTF-8') ?>
+              </p>
             </li>
           <?php endif; ?>
 
@@ -83,17 +75,17 @@ $telefone = $telefone ?? '';
       <?php if (!empty($formacoes)): ?>
         <?php foreach ($formacoes as $item): ?>
           <?php
-            if (is_array($item)) {
-                $cursoItem = $item['nome_curso'] ?? $item['curso'] ?? '';
-                $nivelItem = $item['nivel'] ?? '';
-                $especializacaoItem = $item['especializacao'] ?? '';
-                $instituicaoItem = $item['instituicao'] ?? '';
-            } else {
-                $cursoItem = method_exists($item, 'getNomeCurso') ? $item->getNomeCurso() : '';
-                $nivelItem = method_exists($item, 'getNivel') ? $item->getNivel() : '';
-                $especializacaoItem = method_exists($item, 'getEspecializacao') ? $item->getEspecializacao() : '';
-                $instituicaoItem = method_exists($item, 'getInstituicao') ? $item->getInstituicao() : '';
-            }
+          if (is_array($item)) {
+            $cursoItem = $item['nome_curso'] ?? $item['curso'] ?? '';
+            $nivelItem = $item['nivel'] ?? '';
+            $especializacaoItem = $item['especializacao'] ?? '';
+            $instituicaoItem = $item['instituicao'] ?? '';
+          } else {
+            $cursoItem = method_exists($item, 'getNomeCurso') ? $item->getNomeCurso() : '';
+            $nivelItem = method_exists($item, 'getNivel') ? $item->getNivel() : '';
+            $especializacaoItem = method_exists($item, 'getEspecializacao') ? $item->getEspecializacao() : '';
+            $instituicaoItem = method_exists($item, 'getInstituicao') ? $item->getInstituicao() : '';
+          }
           ?>
           <div class="item-block">
             <?php if ($cursoItem !== ''): ?>
@@ -129,26 +121,26 @@ $telefone = $telefone ?? '';
         <?php if (!empty($idiomas)): ?>
           <?php foreach ($idiomas as $item): ?>
             <?php
-              $idiomaNome = is_array($item) ? ($item['idioma'] ?? '') : $item->getIdioma();
-              $idiomaNivel = is_array($item) ? ($item['nivel'] ?? 0) : $item->getNivel();
-              $nivel = max(0, min(100, (int) preg_replace('/\D/', '', (string) $idiomaNivel)));
+            $idiomaNome = is_array($item) ? ($item['nome_idioma'] ?? '') : $item->getNomeIdioma();
+            $idiomaNivel = is_array($item) ? ($item['nivel_idioma'] ?? 0) : $item->getNivelIdioma();
+            $nivel_idioma = max(0, min(100, (int) preg_replace('/\D/', '', (string) $idiomaNivel)));
             ?>
             <div class="lang-item">
               <span><?= htmlspecialchars((string) $idiomaNome, ENT_QUOTES, 'UTF-8') ?></span>
               <div class="progress-bar-bg">
-                <div class="progress-bar-fill" style="width: <?= $nivel ?>%;"></div>
+                <div class="progress-bar-fill" style="width: <?= $nivel_idioma ?>%;"></div>
               </div>
             </div>
           <?php endforeach; ?>
         <?php else: ?>
           <div class="lang-item">
-            <span>English</span>
+            <span>Inglês</span>
             <div class="progress-bar-bg">
               <div class="progress-bar-fill" style="width: 100%;"></div>
             </div>
           </div>
           <div class="lang-item">
-            <span>Spanish</span>
+            <span>Espanhol</span>
             <div class="progress-bar-bg">
               <div class="progress-bar-fill" style="width: 70%;"></div>
             </div>
@@ -177,17 +169,17 @@ $telefone = $telefone ?? '';
         <?php if (!empty($experiencias)): ?>
           <?php foreach ($experiencias as $exp): ?>
             <?php
-              if (is_array($exp)) {
-                  $periodo = trim((string) ($exp['periodo'] ?? ''));
-                  $empresa = trim((string) ($exp['empresa'] ?? ''));
-                  $cargo   = trim((string) ($exp['cargo'] ?? ''));
-                  $desc    = trim((string) ($exp['descricao_cargo'] ?? $exp['descricao'] ?? ''));
-              } else {
-                  $periodo = trim($exp->getPeriodo());
-                  $empresa = trim($exp->getEmpresa());
-                  $cargo   = trim($exp->getCargo());
-                  $desc    = trim($exp->getDescricao());
-              }
+            if (is_array($exp)) {
+              $periodo = trim((string) ($exp['periodo'] ?? ''));
+              $empresa = trim((string) ($exp['empresa'] ?? ''));
+              $cargo = trim((string) ($exp['cargo'] ?? ''));
+              $desc = trim((string) ($exp['descricao_cargo'] ?? $exp['descricao'] ?? ''));
+            } else {
+              $periodo = trim($exp->getPeriodo());
+              $empresa = trim($exp->getEmpresa());
+              $cargo = trim($exp->getCargo());
+              $desc = trim($exp->getDescricao());
+            }
             ?>
             <div class="timeline-item">
               <div class="timeline-date">
@@ -245,9 +237,9 @@ $telefone = $telefone ?? '';
         <div class="skills-grid">
           <?php foreach ($competencias as $competencia): ?>
             <?php
-              $tituloSkill = is_array($competencia)
-                  ? ($competencia['titulo_competencia'] ?? $competencia['titulo'] ?? $competencia['nome'] ?? '')
-                  : (method_exists($competencia, 'getTituloCompetencia') ? $competencia->getTituloCompetencia() : '');
+            $tituloSkill = is_array($competencia)
+              ? ($competencia['titulo_competencia'] ?? $competencia['titulo'] ?? $competencia['nome'] ?? '')
+              : (method_exists($competencia, 'getTituloCompetencia') ? $competencia->getTituloCompetencia() : '');
             ?>
             <?php if (trim((string) $tituloSkill) !== ''): ?>
               <div class="skill-card">
@@ -261,13 +253,13 @@ $telefone = $telefone ?? '';
       <?php else: ?>
         <?php
         $competenciasExemplo = [
-            'PHP',
-            'Laravel',
-            'HTML',
-            'CSS',
-            'MySQL',
-            'Marketing',
-            'Gestão',
+          'PHP',
+          'Laravel',
+          'HTML',
+          'CSS',
+          'MySQL',
+          'Marketing',
+          'Gestão',
         ];
         ?>
         <div class="skills-grid">
@@ -278,20 +270,20 @@ $telefone = $telefone ?? '';
               </div>
             </div>
           <?php endforeach; ?>
-          </div>
+        </div>
       <?php endif; ?>
-         <div class="sobre-ver-tudo-wrap">
-      <a href="index.php?action=sobre" class="btn-ver-tudo">
-        <span>Ver tudo sobre mim</span>
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-    </section>
-
-
- 
+      <div class="sobre-ver-tudo-wrap">
+        <a href="index.php?action=sobre" class="btn-ver-tudo">
+          <span>Ver tudo sobre mim</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+</div>
 </section>
-  </main>
+
+
+
+</section>
+</main>
 
 </div>
